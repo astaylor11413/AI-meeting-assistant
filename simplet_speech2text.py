@@ -9,11 +9,11 @@ def transcript_audio(audio_file):
         model="openai/whisper-tiny.en",
         chunk_length_s=30,
     )
-
+    #generate text transcript of whisped model output
     result = pipe(audio_file, batch_size=8)["text"]
 
     print(result)
-    
+
     return result
 
 audio_input = gr.Audio(sources="upload", type="filepath")
